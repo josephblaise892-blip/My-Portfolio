@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jseph — Software Engineer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --bg-1:#0a1120;
+    --bg-2:#0f1c33;
+    --accent:#22d3ee;
+    --accent-2:#3b82f6;
+    --text-main:#f2f6fb;
+    --text-dim:#9db0c9;
+    --pill-bg:rgba(148,178,214,0.08);
+    --pill-border:rgba(148,178,214,0.25);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(34,211,238,0.08), transparent 40%),
+      radial-gradient(circle at 85% 60%, rgba(59,130,246,0.10), transparent 45%),
+      linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    color:var(--text-main);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:24px 6vw;
+  }
+  .logo{
+    font-family:'Sora',sans-serif; font-weight:800; font-size:22px;
+    letter-spacing:0.5px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo-mark{
+    width:34px; height:34px; border-radius:9px;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Sora',sans-serif; font-weight:800; color:#03131f;
+  }
+  .nav-links{ display:flex; gap:36px; list-style:none; }
+  .nav-links a{
+    color:var(--text-dim); text-decoration:none; font-weight:500; font-size:15px;
+    position:relative; transition:color .2s;
+  }
+  .nav-links a:hover, .nav-links a.active{ color:var(--text-main); }
+  .nav-links a.active::after{
+    content:''; position:absolute; left:0; right:0; bottom:-8px; height:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    border-radius:2px;
+  }
+
+  .hero{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:40px; padding:6vh 6vw 8vh; flex-wrap:wrap;
+  }
+  .hero-text{ max-width:640px; }
+  .eyebrow{
+    color:var(--accent); font-weight:600; font-size:14px; letter-spacing:2px;
+    text-transform:uppercase; margin-bottom:14px; display:block;
+  }
+  h1{
+    font-family:'Sora',sans-serif; font-weight:800; line-height:1.05;
+    font-size:clamp(38px,6vw,64px);
+  }
+  h1 .accent{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .role-line{
+    margin-top:18px; font-size:clamp(18px,2.4vw,26px); font-weight:600; color:var(--text-main);
+    display:flex; align-items:center; min-height:34px;
+  }
+  .role-line .cursor{
+    display:inline-block; width:2px; height:1em; background:var(--accent);
+    margin-left:4px; animation:blink 0.9s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{opacity:0;} }
+
+  p.lead{
+    margin-top:22px; color:var(--text-dim); font-size:16px; line-height:1.7; max-width:520px;
+  }
+
+  .stack{ display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+  .pill{
+    padding:9px 18px; border-radius:999px; font-size:14px; font-weight:500;
+    background:var(--pill-bg); border:1px solid var(--pill-border); color:var(--text-main);
+  }
+
+  .cta-row{ display:flex; gap:16px; margin-top:32px; flex-wrap:wrap; }
+  .btn{
+    padding:14px 26px; border-radius:10px; font-weight:600; font-size:15px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#03131f;
+    box-shadow:0 8px 24px rgba(34,211,238,0.25);
+  }
+  .btn-ghost{
+    background:transparent; color:var(--text-main); border:1px solid var(--pill-border);
+  }
+
+  .socials{ display:flex; gap:14px; margin-top:34px; }
+  .social{
+    width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    background:var(--pill-bg); border:1px solid var(--pill-border); color:var(--text-dim);
+    text-decoration:none; font-size:18px; transition:.2s;
+  }
+  .social:hover{ color:var(--accent); border-color:var(--accent); }
+
+  /* Illustration */
+  .art{
+    width:min(420px,42vw); position:relative; flex-shrink:0;
+  }
+  .art svg{ width:100%; height:auto; display:block; filter:drop-shadow(0 20px 40px rgba(34,211,238,0.15)); }
+  .float{ animation:float 5s ease-in-out infinite; }
+  @keyframes float{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+
+  @media (max-width:800px){
+    .hero{ flex-direction:column; text-align:left; padding-top:4vh; }
+    .art{ width:70vw; order:-1; margin:0 auto 20px; }
+    .nav-links{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="logo-mark">J</span>Joseph</div>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Portfolio</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Available for freelance work</span>
+    <h1>Software<br><span class="accent">Engineer</span></h1>
+    <div class="role-line"><span id="typed"></span><span class="cursor"></span></div>
+    <p class="lead">
+      Building modern, full-stack, and user-centric web applications with
+      cutting-edge technologies — from Cameroon, for the world.
+    </p>
+
+    <div class="stack">
+      <span class="pill">React JS</span>
+      <span class="pill">Next JS</span>
+      <span class="pill">Node JS</span>
+      <span class="pill">Laravel</span>
+    </div>
+
+    <div class="cta-row">
+      <a href="#" class="btn btn-primary">Projects ↗</a>
+      <a href="#" class="btn btn-ghost">Contact ✉</a>
+    </div>
+
+    <div class="socials">
+      <a href="#" class="social">GH</a>
+      <a href="#" class="social">in</a>
+      <a href="#" class="social">IG</a>
+    </div>
+  </div>
+
+  <div class="art float">
+    <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#22d3ee"/>
+          <stop offset="100%" stop-color="#3b82f6"/>
+        </linearGradient>
+      </defs>
+      <rect x="60" y="60" width="280" height="180" rx="14" fill="url(#g1)" opacity="0.15"/>
+      <rect x="80" y="80" width="240" height="140" rx="10" fill="#0f1c33" stroke="url(#g1)" stroke-width="2"/>
+      <rect x="100" y="100" width="120" height="8" rx="4" fill="#22d3ee"/>
+      <rect x="100" y="118" width="180" height="6" rx="3" fill="#3b82f6" opacity="0.6"/>
+      <rect x="100" y="132" width="150" height="6" rx="3" fill="#3b82f6" opacity="0.4"/>
+      <rect x="100" y="146" width="170" height="6" rx="3" fill="#3b82f6" opacity="0.4"/>
+      <circle cx="330" cy="90" r="26" fill="none" stroke="url(#g1)" stroke-width="6" opacity="0.5"/>
+      <circle cx="60" cy="220" r="18" fill="none" stroke="url(#g1)" stroke-width="5" opacity="0.4"/>
+      <rect x="150" y="240" width="100" height="60" rx="10" fill="#0f1c33" stroke="url(#g1)" stroke-width="2"/>
+      <rect x="165" y="255" width="70" height="6" rx="3" fill="#22d3ee"/>
+      <rect x="165" y="268" width="50" height="6" rx="3" fill="#3b82f6" opacity="0.5"/>
+    </svg>
+  </div>
+</section>
+
+<script>
+  const roles = ["Problem Solver", "Full-Stack Developer", "Freelance Engineer"];
+  const el = document.getElementById('typed');
+  let ri = 0, ci = 0, deleting = false;
+
+  function tick(){
+    const word = roles[ri];
+    if(!deleting){
+      ci++;
+      el.textContent = word.slice(0, ci);
+      if(ci === word.length){ deleting = true; setTimeout(tick, 1400); return; }
+    } else {
+      ci--;
+      el.textContent = word.slice(0, ci);
+      if(ci === 0){ deleting = false; ri = (ri+1) % roles.length; }
+    }
+    setTimeout(tick, deleting ? 45 : 90);
+  }
+  tick();
+</script>
+
+</body>
+</html>
